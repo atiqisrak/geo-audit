@@ -1,0 +1,7 @@
+# src/lib — pure logic only
+- ZERO React/DOM/Node-only imports. Pure functions, deterministic, easily unit-tested.
+- Files: `types.ts` (interfaces) · `analyzer.ts` (public entry: `analyze()`; SPEC and `bin/` import this) composing `proof.ts` / `entity.ts` / `extract.ts` / `crawler.ts` (one per scoring category) · `html.ts` + `text.ts` (dependency-free HTML/Markdown/plain parsing) · `generators.ts` (llms.txt, JSON-LD, GEO-AUDIT.md) · `discovery.ts` (buyer prompts) · `llm.ts` (BYOK fetch) · `remote.ts` (browser URL fetch) · `analyzer.test.ts` (vitest: baseline + edge cases: empty, NaN, garbage → never throw) · `presets.ts` (1-click realistic examples, labelled illustrative) · `url-state.ts` · `handoff.ts` + `handoff.test.ts` (bookmarklet builder and `parseHandoff` validator for postMessage from arbitrary pages: type-check + clamp, never throw) · `history.ts` + `history.test.ts` (saved runs in `localStorage` key `geo-audit:history`: pure make/parse/add/remove/compare; max 20, quota-safe, never stores BYOK keys; bump `RUBRIC_VERSION` whenever a scoring formula changes).
+- Categories with no checkable signal are `skipped` and excluded from the total (never scored as failures).
+- `url-state.ts`: `compressToEncodedURIComponent` / `decompressFromEncodedURIComponent` from `lz-string`; hash `#s=...`; on decode failure or schema mismatch fall back to defaults, never crash. Validate/clamp decoded fields.
+- Formulas/rubrics come from the matching `SPEC.md` section; implement exactly, don't invent.
+- Keep each file small; split when >250 lines.

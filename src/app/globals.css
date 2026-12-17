@@ -1,0 +1,187 @@
+@tailwind base;
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Frame: volt page around a white app card, as in myfi. */
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #d4f16c;
+  color: #111111;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  padding: max(0.5rem, var(--safe-top)) 0.5rem calc(5.75rem + var(--safe-bottom));
+}
+@media (min-width: 1024px) {
+  body {
+    padding: 1rem;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+.btn-outline,
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.btn-outline {
+  border: 1px solid #d6d6d2;
+  background: #fff;
+  color: #111;
+}
+.btn-outline:hover {
+  background: #f3f3f1;
+}
+.btn-ink {
+  border: 0;
+  background: #111;
+  color: #fff;
+}
+.btn-ink:hover {
+  background: #2a2a2a;
+}
+.btn-ink:active {
+  transform: scale(0.98);
+}
+.btn-ink:disabled,
+.btn-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Pill tab (desktop sub-tabs) */
+.pill-tab {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f3f3f1;
+  color: #555;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 0;
+}
+.pill-tab[aria-selected='true'] {
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Mobile bottom tab bar */
+.nav-tab {
+  color: #6b6b6b;
+  transition: color 0.15s;
+}
+.nav-tab .nav-tab-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  transition: background-color 0.15s;
+}
+.nav-tab-active {
+  color: #111;
+}
+.nav-tab-active .nav-tab-pill {
+  background: #d4f16c;
+}
+.bottom-nav-safe {
+  padding-bottom: calc(0.5rem + var(--safe-bottom));
+}
+
+.paste-zone {
+  border: 1.5px dashed #cfcfca;
+  border-radius: 18px;
+  background: #fff;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.paste-zone:focus-within {
+  border-color: #111;
+  background: #fafaf8;
+}
+
+/* Sentence marks: never rely on colour alone. */
+mark.proof {
+  background: #d4f16c;
+  color: #111;
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+span.fluff {
+  text-decoration: underline wavy #111;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6d6d2;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@tailwind components;
+@tailwind utilities;

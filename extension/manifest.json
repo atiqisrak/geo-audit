@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "geo-audit: audit this page",
+  "version": "1.0.0",
+  "description": "Send the page you are viewing to geo-audit. Works on any site; nothing goes to a server.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://geo.atiqisrak.space/*", "http://localhost/*"],
+  "action": { "default_title": "Audit this page with geo-audit" },
+  "background": { "service_worker": "background.js" },
+  "options_ui": { "page": "options.html", "open_in_tab": false }
+}
