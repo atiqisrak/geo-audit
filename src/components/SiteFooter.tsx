@@ -40,7 +40,10 @@ const COLUMNS = [
   },
   {
     title: 'Legal',
-    links: [['MIT license', 'https://github.com/atiqisrak/geo-audit/blob/main/LICENSE']],
+    links: [
+      ['Privacy', '/privacy/'],
+      ['MIT license', 'https://github.com/atiqisrak/geo-audit/blob/main/LICENSE'],
+    ],
   },
 ] as const;
 
@@ -196,6 +199,7 @@ export function MiniFooter() {
           <a className="hover:text-white" href="/">Home</a>
           <a className="hover:text-white" href="/extension/">Extension</a>
           <a className="hover:text-white" href="/bookmarklet/">Bookmark</a>
+          <a className="hover:text-white" href="/privacy/">Privacy</a>
           <a className="hover:text-white" href="https://github.com/atiqisrak/geo-audit" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
         <ExtensionButton tone="dark" />

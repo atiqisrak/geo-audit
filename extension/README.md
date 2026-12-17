@@ -1,13 +1,13 @@
-# geo-audit browser extension
+# AI GEO browser extension
 
 Audit the page you are viewing, on any site, with one click. Chrome, Edge, Brave and Firefox 140+ (Manifest V3, one manifest for all).
 Landing page and download: <https://geo.atiqisrak.space/extension/>
 
 1. Open `chrome://extensions` (`brave://extensions`, `edge://extensions`) and switch on **Developer mode**.
 2. Click **Load unpacked** and choose this `extension/` folder (or unzip the download first).
-3. Pin the extension. On any page, click its icon: geo-audit opens with that page, its robots.txt and its llms.txt loaded and scored.
+3. Pin the extension. On any page, click its icon: AI GEO opens with that page, its robots.txt and its llms.txt loaded and scored.
 
-Nothing is uploaded: the extension reads the page in your browser and passes it to the geo-audit tab. Pages like `chrome://` and the Web Store cannot be read by any extension.
+Nothing is uploaded: the extension reads the page in your browser and passes it to the AI GEO tab. Pages like `chrome://` and the Web Store cannot be read by any extension.
 
 ## Branding and packaging
 - `node scripts/make-icons.mjs` regenerates the mark (`icons/`, plus the site favicon `public/favicon.ico` and `src/app/icon.svg`).

@@ -1,4 +1,4 @@
-export const CORS_MESSAGE = 'Blocked by target site CORS. Run `npx geo-audit <url>` locally or paste the page source.';
+export const CORS_MESSAGE = 'Blocked by target site CORS. Run `npx @atiqisrak/geo-audit <url>` locally or paste the page source.';
 
 export interface Fetched {
   url: string;

@@ -55,7 +55,7 @@ const CARDS: Card[] = [
   {
     id: 'npm',
     name: 'npm CLI',
-    note: STORE_LINKS.npm ? 'npx geo-audit <url>' : 'The CLI package is coming to npm.',
+    note: STORE_LINKS.npm ? 'npx @atiqisrak/geo-audit <url>' : 'The CLI package is coming to npm.',
     status: STORE_LINKS.npm ? 'now' : 'soon',
     href: STORE_LINKS.npm || undefined,
     image: { src: '/browsers/npm.png', w: 128, h: 128, className: 'h-14 w-14' },

@@ -1,8 +1,32 @@
 {
-  "name": "geo-audit",
-  "version": "0.1.0",
+  "name": "@atiqisrak/geo-audit",
+  "version": "1.0.0",
   "description": "Generative Engine Optimization scanner: score how citable your page is to AI search engines.",
   "license": "MIT",
+  "author": "Atiq Israk",
+  "homepage": "https://geo.atiqisrak.space",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atiqisrak/geo-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/atiqisrak/geo-audit/issues"
+  },
+  "keywords": [
+    "geo",
+    "generative-engine-optimization",
+    "seo",
+    "ai-search",
+    "llms-txt",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "type": "module",
   "bin": {
     "geo-audit": "dist/cli.js"

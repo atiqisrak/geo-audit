@@ -4,7 +4,7 @@ import type { AuditResult } from '../src/lib/types';
 
 const USAGE = `geo-audit: score how citable a page is to AI search engines
 
-Usage: npx geo-audit <url> [options]
+Usage: npx @atiqisrak/geo-audit <url> [options]
 
 Options:
   --json               Print the full result as JSON

@@ -100,7 +100,7 @@ export default function BookmarkletPage() {
               (<ClipboardPaste size={12} className="inline" aria-hidden /> Ctrl+V).
             </li>
             <li>
-              Or run <code>npx geo-audit &lt;url&gt;</code> in a terminal, which has no such limits.
+              Or run <code>npx @atiqisrak/geo-audit &lt;url&gt;</code> in a terminal, which has no such limits.
             </li>
           </ul>
         </section>

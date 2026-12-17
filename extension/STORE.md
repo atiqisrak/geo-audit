@@ -1,12 +1,12 @@
 # Web Store listing copy
 
-**Name:** geo-audit: AI Citability Audit
+**Name:** AI GEO: AI Citability Audit
 **Summary (132 chars max):** One click on any page: see why ChatGPT, Perplexity and Claude cite it or skip it. Free, open source, nothing uploaded.
 
 **Description**
-geo-audit scores how citable a page is to AI search engines, with a transparent 0-100 rubric and no black box.
+AI GEO scores how citable a page is to AI search engines, with a transparent 0-100 rubric and no black box.
 
-Click the toolbar icon on any page and geo-audit opens with that page already loaded and scored:
+Click the toolbar icon on any page and AI GEO opens with that page already loaded and scored:
 - Proof density vs. fluff (30): numbers, benchmarks and named proof against unbacked superlatives
 - Entity and schema clarity (25): JSON-LD, a clear "X is a ... for ... that ..." lead
 - Answer extractability (25): question headings, direct answers, FAQ and comparison tables
@@ -33,7 +33,7 @@ Distribution: **Chrome/Edge/Brave** = zip download from the site (no store fee).
 
 **Upload:** `node scripts/pack-extension.mjs` then upload `public/geo-audit-extension.zip` at <https://addons.mozilla.org/developers/addon/submit/distribution> -> "On this site". No source-code upload needed: the extension has no build step, bundler or minifier (plain JS files, no dependencies).
 
-**Name:** geo-audit: AI Citability Audit
+**Name:** AI GEO: AI Citability Audit
 **Add-on ID (in manifest, permanent):** geo-audit@atiqisrak.space
 **Summary (250 chars max):** One click on any page: see why ChatGPT, Perplexity and Claude cite it or skip it. Transparent 0-100 score, ready-made llms.txt and JSON-LD. Free, open source, nothing uploaded.
 **Categories:** Search Tools, Web Development

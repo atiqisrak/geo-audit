@@ -270,7 +270,7 @@ export default function Landing() {
             </h2>
             <p className="m-0 text-[14px] text-white/70">
               Prefer a terminal?{' '}
-              <code className="rounded-lg bg-white/10 px-2.5 py-1 font-mono text-volt">npx geo-audit https://your-site.com</code>
+              <code className="rounded-lg bg-white/10 px-2.5 py-1 font-mono text-volt">npx @atiqisrak/geo-audit https://your-site.com</code>
             </p>
           </div>
           <div className="flex flex-col gap-3">

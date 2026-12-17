@@ -1,0 +1,15 @@
+name: Feature or scoring idea
+description: Suggest a new check, a rubric change or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed change
+      description: For scoring changes, say how it can be checked deterministically, without an API key or a server.
+    validations: { required: true }

@@ -6,5 +6,7 @@ export default defineConfig({
   target: 'node18',
   platform: 'node',
   clean: true,
+  minify: false,
+  sourcemap: false,
   banner: { js: '#!/usr/bin/env node' },
 });
