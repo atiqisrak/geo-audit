@@ -53,7 +53,7 @@ async function audit(tab) {
   if (!tab || !tab.id || !/^https?:/i.test(tab.url || '')) return;
   const { origin = DEFAULT_ORIGIN } = await chrome.storage.sync.get('origin');
   const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: collect });
-  const app = await chrome.tabs.create({ url: origin.replace(/\/$/, '') + '/#from=extension' });
+  const app = await chrome.tabs.create({ url: origin.replace(/\/$/, '') + '/audit/#from=extension' });
   await whenLoaded(app.id);
   await chrome.scripting.executeScript({ target: { tabId: app.id }, func: deliver, args: [result] });
 }

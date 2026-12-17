@@ -1,11 +1,27 @@
 {
   "manifest_version": 3,
-  "name": "geo-audit: audit this page",
-  "version": "1.0.0",
-  "description": "Send the page you are viewing to geo-audit. Works on any site; nothing goes to a server.",
+  "name": "AI GEO: AI Citability Audit",
+  "short_name": "AI GEO",
+  "version": "1.1.0",
+  "description": "One click on any page: see why ChatGPT, Perplexity and Claude cite it or skip it. Works on any site; nothing is uploaded.",
+  "homepage_url": "https://geo.atiqisrak.space",
+  "author": "Atiq Israk",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["https://geo.atiqisrak.space/*", "http://localhost/*"],
-  "action": { "default_title": "Audit this page with geo-audit" },
-  "background": { "service_worker": "background.js" },
+  "host_permissions": ["https://geo.atiqisrak.space/*"],
+  "optional_host_permissions": ["http://localhost/*"],
+  "action": {
+    "default_title": "Audit this page with AI GEO",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "background": { "service_worker": "background.js", "scripts": ["background.js"] },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "geo-audit@atiqisrak.space",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  },
   "options_ui": { "page": "options.html", "open_in_tab": false }
 }
