@@ -13,7 +13,9 @@
     "LICENSE"
   ],
   "scripts": {
-    "dev": "next dev",
+    "predev": "node scripts/pack-extension.mjs",
+    "dev": "next dev --port 3073",
+    "prebuild": "node scripts/pack-extension.mjs",
     "build": "next build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   // is what caused the "Cannot read properties of undefined (reading 'call')" crashes.
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   reactStrictMode: true,
+  trailingSlash: true,
   images: {
     unoptimized: true,
   },

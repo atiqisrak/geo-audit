@@ -11,17 +11,16 @@ function verdict(total: number): string {
 function Ring({ total }: { total: number }) {
   const r = 52;
   const c = 2 * Math.PI * r;
-  const good = total >= 75;
   return (
     <div className="relative w-[148px] h-[148px] shrink-0">
       <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90" role="img" aria-label={`Overall score ${total} out of 100`}>
-        <circle cx="60" cy="60" r={r} fill={good ? '#D4F16C' : 'none'} stroke="#F3F3F1" strokeWidth="10" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke="#333" strokeWidth="10" />
         <circle
           cx="60"
           cy="60"
           r={r}
           fill="none"
-          stroke="#111"
+          stroke="#D4F16C"
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={`${(total / 100) * c} ${c}`}
@@ -29,8 +28,8 @@ function Ring({ total }: { total: number }) {
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <p className="m-0 text-[40px] leading-none font-extrabold tracking-[-0.05em]">{total}</p>
-          <p className="m-0 text-[11px] text-muted font-semibold">/ 100</p>
+          <p className="m-0 text-[40px] leading-none font-extrabold tracking-[-0.05em] text-volt">{total}</p>
+          <p className="m-0 text-[11px] text-white/60 font-semibold">/ 100</p>
         </div>
       </div>
     </div>
@@ -68,11 +67,11 @@ export function ScoreCard({ result }: { result: AuditResult }) {
         </h2>
       </div>
 
-      <div className="flex items-center gap-5 rounded-[18px] bg-mist p-5">
+      <div className="flex items-center gap-5 rounded-[24px] bg-ink text-white p-6">
         <Ring total={result.total} />
         <div className="min-w-0">
           <p className="m-0 text-[18px] font-extrabold tracking-[-0.02em]">{verdict(result.total)}</p>
-          <p className="m-0 mt-1 text-[12.5px] text-soft">
+          <p className="m-0 mt-1 text-[12.5px] text-white/70">
             {result.wordCount.toLocaleString()} words read as {result.kind === 'html' ? 'HTML' : result.kind === 'markdown' ? 'Markdown' : 'plain copy'}.
             {result.categories.some((c) => c.skipped) && ' Unchecked categories are left out of the total.'}
           </p>

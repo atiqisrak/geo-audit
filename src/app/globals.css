@@ -176,6 +176,19 @@ span.fluff {
   border-radius: 10px;
 }
 
+@keyframes orbit-float {
+  0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
+  50% { transform: rotate(var(--r, 0deg)) translateY(-9px); }
+}
+.orbit-tile {
+  transform: rotate(var(--r, 0deg));
+  animation: orbit-float 7s ease-in-out infinite;
+  background: linear-gradient(145deg, rgba(34, 197, 140, 0.26), rgba(16, 120, 86, 0.1));
+  border: 1px solid rgba(110, 231, 183, 0.22);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
@@ -185,3 +198,27 @@ span.fluff {
 
 @tailwind components;
 @tailwind utilities;
+
+/* /audit/ link-first empty state. All motion is off under prefers-reduced-motion. */
+@keyframes focus-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes focus-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+@keyframes focus-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(350%); }
+}
+@keyframes focus-caret {
+  50% { opacity: 0; }
+}
+.focus-rise { animation: focus-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.focus-glow { animation: focus-glow 5s ease-in-out infinite; }
+.focus-sweep { animation: focus-sweep 1.2s ease-in-out infinite; }
+.focus-caret { animation: focus-caret 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .focus-rise, .focus-glow, .focus-sweep, .focus-caret { animation: none; }
+}

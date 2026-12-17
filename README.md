@@ -2,7 +2,7 @@
 
 Find out why AI search engines skip your page, and fix it. `geo-audit` scores how citable a page is to ChatGPT, Perplexity, Gemini and Claude, with a transparent rubric: no black box, no API key needed.
 
-- **Web app** (static, runs entirely in your browser): <https://geo.atiqisrak.space>
+- **Landing page**: <https://geo.atiqisrak.space>; **web tool**: <https://geo.atiqisrak.space/audit/>; **browser extension**: <https://geo.atiqisrak.space/extension/>
 - **CLI**: `npx geo-audit https://example.com`
 
 Both use the same analyzer (`src/lib/analyzer.ts`), so the same input gives the same score everywhere.
@@ -43,7 +43,7 @@ npx geo-audit https://example.com --ollama llama3.2    # 3 buyer prompts on a lo
 
 Browsers stop one website from reading another, so pasting a URL only works for sites that allow it. For any other page, open `/bookmarklet`, drag the button to your bookmarks bar and click it while viewing the page. It reads the page (and its robots.txt / llms.txt) from inside that page and hands it to a new geo-audit tab browser-to-browser. It works on logged-in and JavaScript-rendered pages and sends nothing to a server. Sites with a strict Content-Security-Policy can block bookmarklets; paste the source or use the CLI there.
 
-If the bookmark is blocked, load the unpacked browser extension in [`extension/`](extension/README.md) (Chrome, Edge, Brave): one click on any page does the same thing and is not affected by page security policies.
+If the bookmark is blocked, install the browser extension from [`/extension/`](extension/README.md) (Chrome, Edge, Brave; `pnpm build` also packs `public/geo-audit-extension.zip`): one click on any page does the same thing and is not affected by page security policies.
 
 ## Privacy
 

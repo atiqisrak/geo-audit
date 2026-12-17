@@ -49,7 +49,7 @@ export function parseHandoff(data: unknown): Handoff | null {
 function bookmarkletSource(origin: string): string {
   const O = JSON.stringify(origin);
   return `(async()=>{
-var O=${O},w=window.open(O+'/#from=bookmarklet','geo-audit');
+var O=${O},w=window.open(O+'/audit/#from=bookmarklet','geo-audit');
 if(!w){alert('Allow pop-ups for this site, then click the bookmark again.');return}
 var d=document.documentElement.cloneNode(true);
 d.querySelectorAll('script:not([type="application/ld+json"]),style,svg,noscript,iframe,template,link[rel="stylesheet"]').forEach(function(n){n.remove()});
@@ -60,7 +60,7 @@ var m={type:'${HANDOFF_TYPE}',v:1,html:html,url:location.href,robots:r[0],llms:r
 var done=false;
 addEventListener('message',function(e){if(e.origin===O&&e.data==='${HANDOFF_ACK}')done=true});
 var t=setInterval(function(){if(done||w.closed){clearInterval(t);return}w.postMessage(m,O)},400);
-setTimeout(function(){clearInterval(t);if(!done){if(navigator.clipboard)navigator.clipboard.writeText(html);alert('geo-audit could not connect. The page source was copied: paste it into geo-audit.')}},8000);
+setTimeout(function(){clearInterval(t);if(!done){if(navigator.clipboard)navigator.clipboard.writeText(html);alert('AI GEO could not connect. The page source was copied: paste it into AI GEO.')}},8000);
 })()`;
 }
 

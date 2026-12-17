@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { Bookmark, ClipboardPaste } from 'lucide-react';
 import { buildBookmarklet } from '@/lib/handoff';
+import { MiniFooter } from '@/components/SiteFooter';
 import { TopBar } from '@/components/TopBar';
 
 export default function BookmarkletPage() {
@@ -17,6 +18,15 @@ export default function BookmarkletPage() {
     <div className="bg-white rounded-[22px] lg:rounded-3xl lg:min-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden">
       <TopBar />
       <main id="main" className="flex-1 max-w-2xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-6">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/bookmarklet.jpg"
+          alt="An open notebook with a lime ribbon bookmark"
+          width={1600}
+          height={800}
+          decoding="async"
+          className="w-full aspect-[2/1] object-cover rounded-[24px] bg-mist"
+        />
         <div>
           <p className="eyebrow m-0">Any website</p>
           <h1 className="m-0 text-2xl font-extrabold tracking-[-0.03em]">Audit any page with a bookmark</h1>
@@ -41,7 +51,7 @@ export default function BookmarkletPage() {
               className="btn-ink self-start cursor-grab"
               draggable
             >
-              <Bookmark size={14} aria-hidden /> Audit with geo-audit
+              <Bookmark size={14} aria-hidden /> Audit with AI GEO
             </a>
             <p className="m-0 text-[12.5px] text-soft">
               Bookmarks bar hidden? Press Ctrl+Shift+B (Cmd+Shift+B on Mac). On mobile, copy the page source instead.
@@ -51,7 +61,7 @@ export default function BookmarkletPage() {
             <span className="font-semibold">2.</span> Open the page you want to check and click the bookmark.
           </li>
           <li className="rounded-[18px] bg-mist p-4 text-[13.5px]">
-            <span className="font-semibold">3.</span> geo-audit opens in a new tab with the page, its robots.txt and its
+            <span className="font-semibold">3.</span> AI GEO opens in a new tab with the page, its robots.txt and its
             llms.txt already loaded and scored.
           </li>
         </ol>
@@ -60,11 +70,11 @@ export default function BookmarkletPage() {
           <h2 id="ext" className="m-0 text-[15px] font-extrabold">Bookmark not working? Use the extension</h2>
           <p className="m-0 text-[13px] text-soft">
             A one-click Chrome / Edge / Brave extension does the same job and is not affected by a page&apos;s security
-            policy. Load the <code>extension</code> folder from the{' '}
-            <a className="underline font-semibold" href="https://github.com/atiqisrak/geo-audit/tree/main/extension" target="_blank" rel="noopener noreferrer">
-              GitHub repo
+            policy. See the{' '}
+            <a className="underline font-semibold" href="/extension/">
+              extension page
             </a>{' '}
-            via <code>chrome://extensions</code> &rarr; Developer mode &rarr; Load unpacked, then click its icon on any page.
+            to download and install it.
           </p>
         </section>
 
@@ -72,8 +82,8 @@ export default function BookmarkletPage() {
           <h2 id="privacy" className="m-0 text-[15px] font-extrabold">What it sends, and where</h2>
           <p className="m-0 text-[13px] text-soft">
             The bookmark reads the page&apos;s HTML (scripts and styles removed) plus its robots.txt and llms.txt, and
-            hands them to the geo-audit tab it opens, directly browser to browser. Nothing goes to a server. It only
-            talks to this site, and geo-audit accepts the data only from the tab that opened it.
+            hands them to the AI GEO tab it opens, directly browser to browser. Nothing goes to a server. It only
+            talks to this site, and AI GEO accepts the data only from the tab that opened it.
           </p>
         </section>
 
@@ -95,8 +105,9 @@ export default function BookmarkletPage() {
           </ul>
         </section>
 
-        <a href="/" className="btn-outline self-start">Back to geo-audit</a>
+        <a href="/audit/" className="btn-outline self-start">Back to AI GEO</a>
       </main>
+      <MiniFooter />
     </div>
   );
 }
