@@ -7,7 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 export const STORE_LINKS = {
   chrome: '', // https://chromewebstore.google.com/detail/...
   firefox: '', // https://addons.mozilla.org/firefox/addon/...
-  npm: '', // https://www.npmjs.com/package/geo-audit
+  npm: 'https://www.npmjs.com/package/@atiqisrak/geo-audit',
 };
 
 type Card = {
@@ -39,9 +39,9 @@ const CARDS: Card[] = [
   {
     id: 'chrome',
     name: 'Google Chrome',
-    note: STORE_LINKS.chrome ? 'Install from the Chrome Web Store' : 'Works today unpacked. Store listing coming soon.',
-    status: STORE_LINKS.chrome ? 'now' : 'soon',
-    href: STORE_LINKS.chrome || undefined,
+    note: STORE_LINKS.chrome ? 'Install from the Chrome Web Store' : 'Free download from this site. Load unpacked.',
+    status: 'now',
+    href: STORE_LINKS.chrome || '/extension/#install',
     image: { src: '/browsers/chrome-webstore-badge.png', w: 496, h: 150, className: 'h-16 w-auto' },
   },
   {
