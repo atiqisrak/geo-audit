@@ -19,6 +19,7 @@ const COLUMNS = [
     title: 'Product',
     links: [
       ['Audit a page', '/audit/'],
+      ['Launch copy check', '/copy/'],
       ['Browser extension', '/extension/'],
       ['Bookmark', '/bookmarklet/'],
     ],

@@ -5,6 +5,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 ## [Unreleased]
 
 ### Added
+- Launch copy check at `/copy/`: paste hero copy or a README, get a pass/warn/fail on hero clarity, feature sprawl, proof and CTA friction, plus a Product Hunt launch kit. Deterministic, runs in the browser.
 - Landing page at `/`, audit workspace at `/audit/`, and an extension install page at `/extension/`.
 - URL-first audit flow: one centred link box, paste-the-source as a fallback.
 - Browser extension (Manifest V3: Chrome, Edge, Brave, Firefox 140+) with a downloadable package.

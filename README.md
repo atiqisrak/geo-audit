@@ -61,6 +61,7 @@ Paste a link, get a score, see exactly which sentences AI will quote and which i
 | **Browser extension** | Download from [/extension](https://geo.atiqisrak.space/extension/); Chrome, Edge, Brave, Firefox 140+ | Any page, including logged-in and JavaScript-rendered ones |
 | **Bookmarklet** | Drag the button from [/bookmarklet](https://geo.atiqisrak.space/bookmarklet/) | When you cannot install an extension |
 | **CLI** | `npx @atiqisrak/geo-audit <url>` | Scripts and CI, no browser limits |
+| **Launch copy check** | Paste hero copy or a README at [geo.atiqisrak.space/copy](https://geo.atiqisrak.space/copy/) | Checking your pitch (who, problem, proof, CTA) before you launch; separate from the citability score |
 
 Browsers stop one site from reading another, so a pasted link only works for sites that allow it. The extension, bookmarklet and CLI read the page directly and do not have that limit.
 

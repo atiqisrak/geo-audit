@@ -18,6 +18,9 @@ export function TopBar() {
         <a className="hover:underline underline-offset-4" href="/audit/">
           Audit
         </a>
+        <a className="hover:underline underline-offset-4" href="/copy/">
+          Copy check
+        </a>
         <a className="hover:underline underline-offset-4" href="/extension/">
           Extension
         </a>
