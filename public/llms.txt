@@ -1,0 +1,12 @@
+# AI GEO
+
+> Free, open-source Generative Engine Optimization (GEO) scanner. Score how citable any page is to ChatGPT, Perplexity, Gemini, and Claude across proof density, entity schema, answer extractability, and AI-crawler readiness, then copy a ready llms.txt and JSON-LD. Runs 100% in your browser.
+
+## Core Pages
+- [Home](https://geo.atiqisrak.space/): Overview of the 0-100 GEO scoring rubric and browser extension.
+- [Audit a page](https://geo.atiqisrak.space/audit/): Paste HTML or fetch a page to score citability and generate llms.txt + JSON-LD.
+- [Launch copy check](https://geo.atiqisrak.space/copy/): Score hero copy or README for clarity, proof, and CTA friction, plus a Product Hunt launch kit.
+- [Browser extension](https://geo.atiqisrak.space/extension/): One-click Chrome, Edge, and Brave extension that audits any page locally (including logged-in and JS-rendered pages).
+- [Bookmarklet](https://geo.atiqisrak.space/bookmarklet/): Drag-and-drop bookmarklet to send any open page straight to AI GEO browser-to-browser.
+- [Privacy](https://geo.atiqisrak.space/privacy/): No tracking, no accounts, no uploads.
+- [GitHub & CLI](https://github.com/atiqisrak/geo-audit): MIT-licensed source code and `npx @atiqisrak/geo-audit <url>`.

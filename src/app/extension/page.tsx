@@ -7,11 +7,29 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { TopBar } from '@/components/TopBar';
 import manifest from '../../../extension/manifest.json';
 
+const TITLE = 'AI GEO browser extension: audit any page for AI citability';
+const DESCRIPTION =
+  'One-click Chrome, Edge and Brave extension. Reads the page you are viewing, including logged-in pages, and scores it for ChatGPT, Perplexity and Claude. Nothing is uploaded.';
+const URL = 'https://geo.atiqisrak.space/extension/';
+
 export const metadata: Metadata = {
-  title: 'AI GEO browser extension: audit any page for AI citability',
-  description:
-    'One-click Chrome, Edge and Brave extension. Reads the page you are viewing, including logged-in pages, and scores it for ChatGPT, Perplexity and Claude. Nothing is uploaded.',
-  alternates: { canonical: 'https://geo.atiqisrak.space/extension/' },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    siteName: 'AI GEO',
+    type: 'website',
+    images: [{ url: '/brand/social-preview.png', width: 1280, height: 640, alt: 'AI GEO browser extension preview' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/brand/social-preview.png'],
+  },
 };
 
 const PERMS = [
@@ -28,8 +46,19 @@ const FAQ = [
 ];
 
 export default function ExtensionPage() {
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  };
+
   return (
     <div className="bg-white rounded-[22px] lg:rounded-[28px] lg:min-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <TopBar />
       <main id="main" className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-14 pt-10 sm:pt-14 pb-16 flex flex-col gap-16 sm:gap-20">
         <section className="grid lg:grid-cols-2 gap-10 items-center">

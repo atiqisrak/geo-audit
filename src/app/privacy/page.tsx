@@ -2,10 +2,29 @@ import type { Metadata } from 'next';
 import { MiniFooter } from '@/components/SiteFooter';
 import { TopBar } from '@/components/TopBar';
 
+const TITLE = 'Privacy | AI GEO';
+const DESCRIPTION =
+  'AI GEO collects no personal data. What the site and the browser extension read, where it goes, and what is stored.';
+const URL = 'https://geo.atiqisrak.space/privacy/';
+
 export const metadata: Metadata = {
-  title: 'Privacy | AI GEO',
-  description: 'AI GEO collects no personal data. What the site and the browser extension read, where it goes, and what is stored.',
-  alternates: { canonical: 'https://geo.atiqisrak.space/privacy/' },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    siteName: 'AI GEO',
+    type: 'website',
+    images: [{ url: '/brand/social-preview.png', width: 1280, height: 640, alt: 'AI GEO privacy overview' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/brand/social-preview.png'],
+  },
 };
 
 const SECTIONS: [string, string[]][] = [
